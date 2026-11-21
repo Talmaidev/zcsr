@@ -1,0 +1,9 @@
+ZCSR change notes
+2026-11-21
+
+1.0.0
+- add umbrella component index for ZCSR 1.0
+- list engine, UIM, runtime, editor, tools and release bundle
+- record build order and verification baseline
+- component histories stay in their own repositories
+- no duplicate component tags in this index

@@ -1,0 +1,41 @@
+{
+  "name": "ZCSR",
+  "version": "1.0.0",
+  "kind": "umbrella",
+  "description": "Component index for the ZCSR C11 2.5D engine and toolchain",
+  "components": [
+    {
+      "name": "engine",
+      "repository": "https://github.com/Talmaidev/zero-coupling-signal-router",
+      "role": "C11 2.5D engine; 26 module libraries; public contract headers",
+      "release_tag": "v1.0.0",
+      "modules": 26,
+      "ctest": 31
+    },
+    {
+      "name": "UIM",
+      "repository": "https://github.com/Talmaidev/UIM",
+      "role": "UI Instance Model and page manager"
+    },
+    {
+      "name": "runtime",
+      "repository": "https://github.com/Talmaidev/zcsr_runtime",
+      "role": "window, main loop and host lifecycle"
+    },
+    {
+      "name": "editor",
+      "repository": "https://github.com/Talmaidev/zcsr_editor",
+      "role": "Windows developer entry point"
+    },
+    {
+      "name": "tools",
+      "repository": "https://github.com/Talmaidev/zcsr_tools",
+      "role": "debug overlay and 2.5D workspace"
+    },
+    {
+      "name": "release",
+      "repository": "https://github.com/Talmaidev/zcsr-release",
+      "role": "source archives, checksums and build verification notes"
+    }
+  ]
+}
