@@ -8,7 +8,7 @@ ZCSR 1.0 是一个纯 C11 的 2.5D 游戏/渲染内核与工具链。本仓库�
 
 | 组件 | 仓库 | 职责 |
 |---|---|---|
-| engine | [zero-coupling-signal-router](https://github.com/Talmaidev/zero-coupling-signal-router) | C11 2.5D engine library, 34 static modules, contract headers. No window, no editor UI. |
+| engine | [zero-coupling-signal-router](https://github.com/Talmaidev/zero-coupling-signal-router) | C11 2.5D engine library, static modules behind public contract headers. No window, no editor UI. |
 | runtime | [zcsr_runtime](https://github.com/Talmaidev/zcsr_runtime) | Runtime host: one OS window, one surface, one input pump, one main loop. |
 | editor | [zcsr_editor](https://github.com/Talmaidev/zcsr_editor) | Editor workspace module hosted by runtime. Authoring UI, documents, assets, commands. No second window. |
 | UIM | [UIM](https://github.com/Talmaidev/UIM) | Smallest UI component manager: component registry, component instance, properties, lifecycle. No page/node document in the canonical contract. |
@@ -53,8 +53,8 @@ engine 不知道上层产品存在。组件之间通过 `include/zcsr/` 下的�
 ## 验证基线
 
 - 构建：CMake 3.16+ / C11 / Visual Studio 18
-- Windows 当前：五仓 154 个 CTest 注册项（153 通过 + 1 硬件跳过）；engine 68 项（67 通过 + 1 硬件跳过）
-- 无 prebuilt 干净快照：engine 68 项（59 通过 + 9 显式 skip / 0 失败）
+- Windows 当前：五仓 CTest 全绿，1 项硬件相关显式跳过；项数以各仓 README 与构建日志为准
+- 无 prebuilt 干净快照：engine 0 失败，skip 均显式标注
 - editor：Windows/Linux/macOS 三桌面；Android 不纳入 1.0 editor 支持；macOS Cocoa backend contract 与 acceptance gates 见 `docs/MACOS_VERIFICATION.md`。
 
 ## 仓库边界

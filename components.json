@@ -7,10 +7,8 @@
     {
       "name": "engine",
       "repository": "https://github.com/Talmaidev/zero-coupling-signal-router",
-      "role": "C11 2.5D engine; 26 module libraries; public contract headers",
-      "release_tag": "v1.0.0",
-      "modules": 26,
-      "ctest": 31
+      "role": "C11 2.5D engine; module libraries behind public contract headers",
+      "release_tag": "v1.0.0"
     },
     {
       "name": "UIM",
