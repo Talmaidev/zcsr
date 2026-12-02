@@ -1,6 +1,6 @@
 # ZCSR
 
-ZCSR 由五个仓组成：engine（渲染与场景内核）、UIM（UI 组件管理）、runtime（窗口与主循环宿主）、editor（工作区模块）、tools（开发工具层）。本仓只做组件索引、版本口径与验证基线，不含产品代码；各组件的语言与验收以各仓 README 为准。
+ZCSR 由以下仓组成：engine（渲染与场景内核）、UIM（UI 组件管理）、runtime（窗口与主循环宿主）、editor（工作区模块）、tools（开发工具层）。本仓只做组件索引、版本口径与验证基线，不含产品代码；各组件的语言与验收以各仓 README 为准。文档写作口径见 [docs/WRITING.md](docs/WRITING.md)。
 
 本仓库是 **元仓库（umbrella repository）**，只做组件索引、版本口径、构建顺序和验证基线说明。每个组件保留自己的源码、提交历史、发布记录和 issue；这里不复制代码，也不使用 git submodule。
 
@@ -18,11 +18,11 @@ ZCSR 由五个仓组成：engine（渲染与场景内核）、UIM（UI 组件管
 
 ## 1.0 版本口径
 
-- 目标版本：`1.0.0`；五仓 `v1.0.0` tag 已创建并指向同一组 commit SHA
+- 目标版本：`1.0.0`；各仓 `v1.0.0` tag 已创建并指向同一组 commit SHA
 - 版本宏：`include/zcsr/version.h`
 - engine、UIM、runtime、editor、tools 的 1.0 清单以各仓 `v1.0.0` 为准，不使用移动的 `main`
-- `zcsr-release` 记录同一组五仓 SHA
-- 后续 `v1.1`、`v1.2` 只在真实功能更新时创建，并同时重建五仓清单
+- `zcsr-release` 记录同一组各仓 SHA
+- 后续 `v1.1`、`v1.2` 只在真实功能更新时创建，并同时重建仓清单
 
 ## 架构关系
 
@@ -55,14 +55,15 @@ engine 不知道上层产品存在。组件之间通过 `include/zcsr/` 下的�
 
 ## 验证基线
 
-- 构建：CMake 3.16+ / Visual Studio 18；语言标准按组件仓 README（engine C17；editor C17 + C++17 bridge；UIM/runtime/tools 见各自仓）
-- Windows 当前：五仓 CTest 全绿，2 项显式跳过（engine `format_gate`、`audio_switch`）；项数以各仓 README 与构建日志为准
-- 无 prebuilt 干净快照：engine 0 失败，skip 均显式标注
-- editor：Windows/Linux/macOS 三桌面；Android 不纳入 1.0 editor 支持；macOS Cocoa backend contract 与 acceptance gates 见 `docs/MACOS_VERIFICATION.md`。
+- 构建：CMake 3.16+ / Visual Studio 18；语言标准按组件仓 README（engine C17；editor C17 + C++17 bridge，macOS host 为 Objective-C；UIM/runtime/tools 见各自仓）
+- Windows 当前：各仓 CTest 通过；跳过项由测试自身标注并在输出中可见
+- 无 prebuilt 干净快照：跳过项由测试自身标注并在输出中可见
+- editor：Windows/Linux/macOS 三桌面；Android 不纳入 1.0 editor 支持；macOS Cocoa backend contract 与 acceptance gates 见 `zcsr_editor/README.md` 的 macOS 段。
+- 文档 lint：`python tools/check_docs_no_tallies.py --root . --root ../zero-coupling-signal-router --root ../zcsr_editor --root ../zcsr_runtime --root ../zcsr_tools --root ../UIM`；命中散文中的自计量数字即失败。
 
 ## 仓库边界
 
 - 本仓库不保存第二份源码，不镜像组件历史
 - 组件发布物和校验和放在 `zcsr-release`
 - 一次性计划、审计、报告和审阅转储不进入发布面
-- 1.0 发布必须在五个组件仓 pin 同一组 tag/SHA；元仓只做清单和校验，不复制源码
+- 1.0 发布必须在各组件仓 pin 同一组 tag/SHA；元仓只做清单和校验，不复制源码
