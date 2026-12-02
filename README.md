@@ -1,6 +1,6 @@
 # ZCSR
 
-ZCSR 是一套 2.5D 游戏/渲染内核与工具链组件集合。本仓库是 **legacy 元仓库（umbrella index）**，只做组件索引和边界说明；它本身不含产品代码，也不是 1.0 发布证据。各组件的语言/标准以各仓 README 为准：当前 engine 为 C17；editor 业务码为 C17，唯一 C++ 是 S1 的 C++17 `imgui_c_bridge` 翻译层；UIM/runtime/tools 见各自 README。五个组件仓的 `v1.0.0` tag 已创建并 pin 同一组 commit SHA；验收以各组件仓的 README、测试日志和 `zcsr-release` 清单为准。
+ZCSR 由五个仓组成：engine（渲染与场景内核）、UIM（UI 组件管理）、runtime（窗口与主循环宿主）、editor（工作区模块）、tools（开发工具层）。本仓只做组件索引、版本口径与验证基线，不含产品代码；各组件的语言与验收以各仓 README 为准。
 
 本仓库是 **元仓库（umbrella repository）**，只做组件索引、版本口径、构建顺序和验证基线说明。每个组件保留自己的源码、提交历史、发布记录和 issue；这里不复制代码，也不使用 git submodule。
 
@@ -26,18 +26,21 @@ ZCSR 是一套 2.5D 游戏/渲染内核与工具链组件集合。本仓库是 *
 
 ## 架构关系
 
+Ownership (process):
+
 ```text
 zcsr_runtime                         runtime host: one window, one main loop
   ├── zcsr_editor                    editor workspace module
-  │     ├── UIM                      smallest UI component manager
-  │     ├── setting page container  setting page identity and visibility
-  │     └── scene authoring            editor Scene mode and .uiscene
-  ├── game module                    2.5D scene runtime
-  └── zero-coupling-signal-router    engine libraries
-       ├── core / signal / hsm / platform
-       ├── glrender / light2d / sprite / camera / camera3d / culling / atlas / font / image / color_pipeline
-       ├── audio / audiomix / music / input / inputext / assets / resource / file_service
-       └── collision / save / ui / viewport
+  └── game module                    2.5D scene runtime
+```
+
+Build links (not ownership):
+
+```text
+zcsr_editor ──links──> UIM
+zcsr_editor ──links──> zero-coupling-signal-router
+game module ──links──> zero-coupling-signal-router
+zcsr_runtime ──links──> selected engine targets (surface/render bridge)
 ```
 
 engine 不知道上层产品存在。组件之间通过 `include/zcsr/` 下的契约头连接，不 include 另一个模块的源码。`zcsr_tools` 是独立 developer tool layer，不是 editor 的固定依赖。
