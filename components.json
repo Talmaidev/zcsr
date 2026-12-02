@@ -2,12 +2,12 @@
   "name": "ZCSR",
   "version": "1.0.0",
   "kind": "umbrella",
-  "description": "Component index for the ZCSR C11 2.5D engine and toolchain",
+  "description": "Component index for the ZCSR 2.5D engine and toolchain",
   "components": [
     {
       "name": "engine",
       "repository": "https://github.com/Talmaidev/zero-coupling-signal-router",
-      "role": "C11 2.5D engine; module libraries behind public contract headers",
+      "role": "C17 2.5D engine; module libraries behind public contract headers",
       "release_tag": "v1.0.0"
     },
     {
@@ -23,7 +23,7 @@
     {
       "name": "editor",
       "repository": "https://github.com/Talmaidev/zcsr_editor",
-      "role": "Windows developer entry point"
+      "role": "Editor workspace module; C17 business code with sole C++17 imgui_c_bridge layer"
     },
     {
       "name": "tools",

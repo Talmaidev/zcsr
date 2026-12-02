@@ -1,6 +1,6 @@
 # ZCSR
 
-ZCSR 1.0 是一个纯 C11 的 2.5D 游戏/渲染内核与工具链。本仓库是 **legacy 元仓库（umbrella index）**，只做组件索引和边界说明；它不是 1.0 发布证据。五个组件仓的 `v1.0.0` tag 已创建并 pin 同一组 commit SHA；验收以各组件仓的 README、测试日志和 `zcsr-release` 清单为准。
+ZCSR 是一套 2.5D 游戏/渲染内核与工具链组件集合。本仓库是 **legacy 元仓库（umbrella index）**，只做组件索引和边界说明；它本身不含产品代码，也不是 1.0 发布证据。各组件的语言/标准以各仓 README 为准：当前 engine 为 C17；editor 业务码为 C17，唯一 C++ 是 S1 的 C++17 `imgui_c_bridge` 翻译层；UIM/runtime/tools 见各自 README。五个组件仓的 `v1.0.0` tag 已创建并 pin 同一组 commit SHA；验收以各组件仓的 README、测试日志和 `zcsr-release` 清单为准。
 
 本仓库是 **元仓库（umbrella repository）**，只做组件索引、版本口径、构建顺序和验证基线说明。每个组件保留自己的源码、提交历史、发布记录和 issue；这里不复制代码，也不使用 git submodule。
 
@@ -8,9 +8,9 @@ ZCSR 1.0 是一个纯 C11 的 2.5D 游戏/渲染内核与工具链。本仓库�
 
 | 组件 | 仓库 | 职责 |
 |---|---|---|
-| engine | [zero-coupling-signal-router](https://github.com/Talmaidev/zero-coupling-signal-router) | C11 2.5D engine library, static modules behind public contract headers. No window, no editor UI. |
+| engine | [zero-coupling-signal-router](https://github.com/Talmaidev/zero-coupling-signal-router) | C17 2.5D engine library, static modules behind public contract headers. No window, no editor UI. |
 | runtime | [zcsr_runtime](https://github.com/Talmaidev/zcsr_runtime) | Runtime host: one OS window, one surface, one input pump, one main loop. |
-| editor | [zcsr_editor](https://github.com/Talmaidev/zcsr_editor) | Editor workspace module hosted by runtime. Authoring UI, documents, assets, commands. No second window. |
+| editor | [zcsr_editor](https://github.com/Talmaidev/zcsr_editor) | Editor workspace module hosted by runtime. Business code C17; the only C++ is the S1 C++17 `imgui_c_bridge` forwarding layer. Authoring UI, documents, assets, commands. No second window. |
 | UIM | [UIM](https://github.com/Talmaidev/UIM) | Smallest UI component manager: component registry, component instance, properties, lifecycle. No page/node document in the canonical contract. |
 | setting page container | [UIM](https://github.com/Talmaidev/UIM) (legacy target name) | Independent owner of setting page identity and visibility. Not a route stack, not a menu owner. Settings page source composes rows from UIM component instances; the container does not own component types. |
 | tools | [zcsr_tools](https://github.com/Talmaidev/zcsr_tools) | Developer tool layer and domain packs. Not a product entry. |
@@ -52,8 +52,8 @@ engine 不知道上层产品存在。组件之间通过 `include/zcsr/` 下的�
 
 ## 验证基线
 
-- 构建：CMake 3.16+ / C11 / Visual Studio 18
-- Windows 当前：五仓 CTest 全绿，1 项硬件相关显式跳过；项数以各仓 README 与构建日志为准
+- 构建：CMake 3.16+ / Visual Studio 18；语言标准按组件仓 README（engine C17；editor C17 + C++17 bridge；UIM/runtime/tools 见各自仓）
+- Windows 当前：五仓 CTest 全绿，2 项显式跳过（engine `format_gate`、`audio_switch`）；项数以各仓 README 与构建日志为准
 - 无 prebuilt 干净快照：engine 0 失败，skip 均显式标注
 - editor：Windows/Linux/macOS 三桌面；Android 不纳入 1.0 editor 支持；macOS Cocoa backend contract 与 acceptance gates 见 `docs/MACOS_VERIFICATION.md`。
 
