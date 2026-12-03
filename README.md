@@ -31,7 +31,7 @@ Ownership (process):
 ```text
 zcsr_runtime                         runtime host: one window, one main loop
   ├── zcsr_editor                    editor workspace module
-  └── game module                    scene runtime (2.5D environment consumer)
+  └── game module                    scene runtime (one consumer of the engine's render environments)
 ```
 
 Build links (not ownership):
