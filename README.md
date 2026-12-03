@@ -8,7 +8,7 @@ ZCSR 由以下仓组成：engine（渲染与场景内核）、UIM（UI 组件管
 
 | 组件 | 仓库 | 职责 |
 |---|---|---|
-| engine | [zero-coupling-signal-router](https://github.com/Talmaidev/zero-coupling-signal-router) | C17 2.5D engine library, static modules behind public contract headers. No window, no editor UI. |
+| engine | [zero-coupling-signal-router](https://github.com/Talmaidev/zero-coupling-signal-router) | C17 engine library: four closed projection environments (2D, 2.5D, 3D orthographic, 3D perspective) behind public contract headers. No window, no editor UI. |
 | runtime | [zcsr_runtime](https://github.com/Talmaidev/zcsr_runtime) | Runtime host: one OS window, one surface, one input pump, one main loop. |
 | editor | [zcsr_editor](https://github.com/Talmaidev/zcsr_editor) | Editor workspace module hosted by runtime. Business code C17; the only C++ is the S1 C++17 `imgui_c_bridge` forwarding layer. Authoring UI, documents, assets, commands. No second window. |
 | UIM | [UIM](https://github.com/Talmaidev/UIM) | Smallest UI component manager: component registry, component instance, properties, lifecycle. No page/node document in the canonical contract. |
@@ -31,7 +31,7 @@ Ownership (process):
 ```text
 zcsr_runtime                         runtime host: one window, one main loop
   ├── zcsr_editor                    editor workspace module
-  └── game module                    2.5D scene runtime
+  └── game module                    scene runtime (2.5D environment consumer)
 ```
 
 Build links (not ownership):
