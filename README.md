@@ -55,7 +55,7 @@ engine 不知道上层产品存在。组件之间通过 `include/zcsr/` 下的�
 
 ## 验证基线
 
-- 构建：CMake 3.16+ / Visual Studio 18；语言标准按组件仓 README（engine C17；editor C17 + C++17 bridge，macOS host 为 Objective-C；UIM/runtime/tools 见各自仓）
+- 构建：CMake 3.16+（engine 3.21；Android 子工程 3.22）/ Visual Studio 18；语言标准按组件仓 README（engine C17；editor C17 + C++17 bridge，macOS host 为 Objective-C；UIM/runtime/tools 见各自仓）
 - Windows 当前：各仓 CTest 通过；跳过项由测试自身标注并在输出中可见
 - 无 prebuilt 干净快照：跳过项由测试自身标注并在输出中可见
 - editor：Windows/Linux/macOS 三桌面；Android 不纳入 1.0 editor 支持；macOS Cocoa backend contract 与 acceptance gates 见 `zcsr_editor/README.md` 的 macOS 段。

@@ -13,7 +13,7 @@
     {
       "name": "UIM",
       "repository": "https://github.com/Talmaidev/UIM",
-      "role": "UI Instance Model and page manager"
+      "role": "Smallest UI component manager: component registry, component instance, properties, lifecycle; no page/node document in the canonical contract"
     },
     {
       "name": "runtime",
