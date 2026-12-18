@@ -14,15 +14,16 @@ ZCSR 由以下仓组成：engine（渲染与场景内核）、UIM（UI 组件管
 | UIM | [UIM](https://github.com/Talmaidev/UIM) | Smallest UI component manager: component registry, component instance, properties, lifecycle. No page/node document in the canonical contract. |
 | setting page container | [UIM](https://github.com/Talmaidev/UIM) (legacy target name) | Independent owner of setting page identity and visibility. Not a route stack, not a menu owner. Settings page source composes rows from UIM component instances; the container does not own component types. |
 | tools | [zcsr_tools](https://github.com/Talmaidev/zcsr_tools) | Developer tool layer and domain packs. Not a product entry. |
-| release | [zcsr-release](https://github.com/Talmaidev/zcsr-release) | 1.0 source package, checksums, build and verification notes. |
+| release | [zcsr-release](https://github.com/Talmaidev/zcsr-release) | source snapshots from `main`, checksums, build and verification notes. |
 
-## 1.0 版本口径
+## 版本口径
 
-- 目标版本：`1.0.0`；各仓 `v1.0.0` tag 已创建并指向同一组 commit SHA
+- 目标版本号：`1.0.0`（内部版本，尚未稳定，不代表已发布）
+- 当前不创建任何 tag 或 release；各仓以 `main` 为唯一口径，不使用移动的 tag 快照
 - 版本宏：`include/zcsr/version.h`
-- engine、UIM、runtime、editor、tools 的 1.0 清单以各仓 `v1.0.0` 为准，不使用移动的 `main`
-- `zcsr-release` 记录同一组各仓 SHA
-- 后续 `v1.1`、`v1.2` 只在真实功能更新时创建，并同时重建仓清单
+- engine、UIM、runtime、editor、tools 的源码包按各仓 `main` 当前提交生成
+- `zcsr-release` 记录同一组各仓 `main` SHA
+- 稳定后是否创建版本 tag 再单独决定；届时统一 pin 同一组 tag/SHA 并重建仓清单
 
 ## 架构关系
 
@@ -66,4 +67,4 @@ engine 不知道上层产品存在。组件之间通过 `include/zcsr/` 下的�
 - 本仓库不保存第二份源码，不镜像组件历史
 - 组件发布物和校验和放在 `zcsr-release`
 - 一次性计划、审计、报告和审阅转储不进入发布面
-- 1.0 发布必须在各组件仓 pin 同一组 tag/SHA；元仓只做清单和校验，不复制源码
+- 当前不设 tag/release；后续发布必须在各组件仓 pin 同一组 tag/SHA；元仓只做清单和校验，不复制源码

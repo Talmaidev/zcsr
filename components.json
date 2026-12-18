@@ -7,8 +7,7 @@
     {
       "name": "engine",
       "repository": "https://github.com/Talmaidev/zero-coupling-signal-router",
-      "role": "C17 engine with four closed projection environments (2D, 2.5D, 3D orthographic, 3D perspective); module libraries behind public contract headers",
-      "release_tag": "v1.0.0"
+      "role": "C17 engine with four closed projection environments (2D, 2.5D, 3D orthographic, 3D perspective); module libraries behind public contract headers"
     },
     {
       "name": "UIM",
@@ -33,7 +32,7 @@
     {
       "name": "release",
       "repository": "https://github.com/Talmaidev/zcsr-release",
-      "role": "source archives, checksums and build verification notes"
+      "role": "source snapshots from main, checksums and build verification notes"
     }
   ]
 }

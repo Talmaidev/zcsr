@@ -7,3 +7,4 @@ ZCSR change notes
 - record build order and verification baseline
 - component histories stay in their own repositories
 - no duplicate component tags in this index
+- no release tags are currently created; main is the canonical source and zcsr-release tracks main snapshots
