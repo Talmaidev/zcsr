@@ -27,7 +27,7 @@
     {
       "name": "tools",
       "repository": "https://github.com/Talmaidev/zcsr_tools",
-      "role": "debug overlay and 2.5D workspace"
+      "role": "Developer tool layer: debug overlay, debug draw, benchmark, pathfinding/RNG/flow-field/spatial-grid utilities, domain packs and the fixed 2.5D workspace reference; not a product entry"
     },
     {
       "name": "release",

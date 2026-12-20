@@ -13,7 +13,7 @@ ZCSR 由以下仓组成：engine（渲染与场景内核）、UIM（UI 组件管
 | editor | [zcsr_editor](https://github.com/Talmaidev/zcsr_editor) | Editor workspace module hosted by runtime. Business code C17; the only C++ is the S1 C++17 `imgui_c_bridge` forwarding layer. Authoring UI, documents, assets, commands. No second window. |
 | UIM | [UIM](https://github.com/Talmaidev/UIM) | Smallest UI component manager: component registry, component instance, properties, lifecycle. No page/node document in the canonical contract. |
 | setting page container | [UIM](https://github.com/Talmaidev/UIM) (legacy target name) | Independent owner of setting page identity and visibility. Not a route stack, not a menu owner. Settings page source composes rows from UIM component instances; the container does not own component types. |
-| tools | [zcsr_tools](https://github.com/Talmaidev/zcsr_tools) | Developer tool layer and domain packs. Not a product entry. |
+| tools | [zcsr_tools](https://github.com/Talmaidev/zcsr_tools) | Developer tool layer: debug overlay, debug draw, benchmark, pathfinding/RNG/flow-field/spatial-grid utilities, domain packs and the fixed 2.5D workspace reference; not a product entry. |
 | release | [zcsr-release](https://github.com/Talmaidev/zcsr-release) | source snapshots from `main`, checksums, build and verification notes. |
 
 ## 版本口径
@@ -56,11 +56,11 @@ engine 不知道上层产品存在。组件之间通过 `include/zcsr/` 下的�
 
 ## 验证基线
 
-- 构建：CMake 3.16+（engine 3.21；Android 子工程 3.22）/ Visual Studio 18；语言标准按组件仓 README（engine C17；editor C17 + C++17 bridge，macOS host 为 Objective-C；UIM/runtime/tools 见各自仓）
-- Windows 当前：各仓 CTest 通过；跳过项由测试自身标注并在输出中可见
-- 无 prebuilt 干净快照：跳过项由测试自身标注并在输出中可见
+- 构建：CMake 3.16+（engine 3.21；Android 子工程同 3.21）/ Visual Studio 18；语言标准按组件仓 README（engine C17；editor C17 + C++17 bridge，macOS host 为 Objective-C；UIM/runtime/tools 见各自仓）
+- 无 prebuilt 干净快照：跳过项由测试自身标注并在输出中可见；是否通过以各仓真实配置、构建与 CTest 输出为准，元仓不代为声明测试结果
 - editor：Windows/Linux/macOS 三桌面；Android 不纳入 1.0 editor 支持；macOS Cocoa backend contract 与 acceptance gates 见 `zcsr_editor/README.md` 的 macOS 段。
 - 文档 lint：`python tools/check_docs_no_tallies.py --root . --root ../zero-coupling-signal-router --root ../zcsr_editor --root ../zcsr_runtime --root ../zcsr_tools --root ../UIM`；命中散文中的自计量数字即失败。
+- 组件索引一致性：`python tools/check_components_consistency.py`；README 与 `components.json` 描述的组件集必须一致。
 
 ## 仓库边界
 

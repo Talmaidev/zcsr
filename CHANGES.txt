@@ -8,3 +8,7 @@ ZCSR change notes
 - component histories stay in their own repositories
 - no duplicate component tags in this index
 - no release tags are currently created; main is the canonical source and zcsr-release tracks main snapshots
+
+2026-12-20
+- add `tools/check_components_consistency.py`: README and `components.json` must describe the same component set
+- align the tools role wording between README and `components.json`; drop the umbrella pass-claim about per-repo CTest results
