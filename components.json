@@ -7,7 +7,7 @@
     {
       "name": "engine",
       "repository": "https://github.com/Talmaidev/zero-coupling-signal-router",
-      "role": "C17 engine with four closed projection environments (2D, 2.5D, 3D orthographic, 3D perspective); module libraries behind public contract headers"
+      "role": "C17 render and scene engine: static libraries behind public contract headers, no window; projection environments and module status live in the engine repo README and docs"
     },
     {
       "name": "UIM",
@@ -27,7 +27,7 @@
     {
       "name": "tools",
       "repository": "https://github.com/Talmaidev/zcsr_tools",
-      "role": "Developer tool layer: debug overlay, debug draw, benchmark, pathfinding/RNG/flow-field/spatial-grid utilities, domain packs and the fixed 2.5D workspace reference; not a product entry"
+      "role": "Independent developer tool layer: debug, benchmark, domain tools and a fixed workspace reference; not a product entry; the tool list lives in the tools repo README"
     },
     {
       "name": "release",

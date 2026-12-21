@@ -1,14 +1,21 @@
 ZCSR change notes
-2026-11-21
 
-1.0.0
+2026-12-21
+- restate the build order from the recorded CMake dependencies: engine -> UIM -> runtime; editor links UIM and engine through the runtime host; tools is an independent developer layer outside the editor dependency chain
+- split editor desktop delivery targets from the CI automation baseline: editor/runtime/tools/UIM CI is Linux headless; other desktop acceptance stays per-repo
+- state the CMake baseline from the actual CMakeLists: standalone repos 3.16, engine and engine-consuming consumers 3.21+
+- keep component specs in their own repo READMEs; the umbrella index keeps one-line responsibilities and pointers
+- record the maintenance baseline: Windows 10+, macOS 15+, Android 13+ (API 33+), Linux 2026
+- order change notes newest first
+
+2026-12-20
+- add `tools/check_components_consistency.py`: README and `components.json` must describe the same component set
+- align the tools role wording between README and `components.json`; drop the umbrella pass-claim about per-repo CTest results
+
+2026-11-21
 - add umbrella component index for ZCSR 1.0
 - list engine, UIM, runtime, editor, tools and release bundle
 - record build order and verification baseline
 - component histories stay in their own repositories
 - no duplicate component tags in this index
 - no release tags are currently created; main is the canonical source and zcsr-release tracks main snapshots
-
-2026-12-20
-- add `tools/check_components_consistency.py`: README and `components.json` must describe the same component set
-- align the tools role wording between README and `components.json`; drop the umbrella pass-claim about per-repo CTest results
