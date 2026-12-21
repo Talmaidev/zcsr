@@ -19,8 +19,8 @@ ZCSR 由 engine（渲染与场景内核）、UIM（UI 组件管理）、runtime�
 - 目标版本号：`1.0.0`（内部版本，尚未稳定，不代表已发布）
 - 当前不创建任何 tag 或 release；各仓以 `main` 为唯一口径，不使用移动的 tag 快照
 - 版本宏：`include/zcsr/version.h`
-- engine、UIM、runtime、editor、tools 的源码包按各仓 `main` 当前提交生成
-- `zcsr-release` 记录同一组各仓 `main` SHA
+- engine、UIM、runtime、editor、tools 的源码包由 `git archive` 从各仓 `main` 的切点提交生成，不含 `.git` 历史；当前 `dist/` 的切点为 2026-12-19，落后于各仓当前 `main`，切点明细与是否重建以 `zcsr-release/README.md` 为准
+- `zcsr-release` 记录快照切点、校验和与构建验证口径
 - 稳定后是否创建版本 tag 再单独决定；届时统一 pin 同一组 tag/SHA 并重建仓清单
 
 ## 架构关系
@@ -39,7 +39,8 @@ Build links (not ownership):
 zcsr_editor ──links──> UIM
 zcsr_editor ──links──> engine
 game module ──links──> engine
-zcsr_runtime ──links──> engine targets and UIM
+zcsr_runtime ──links──> engine targets（导出的 runtime 库不依赖 UIM）
+zcsr_runtime player ──links──> UIM（可选 player / settings page 消费方）
 zcsr_tools ──consumes──> engine CMake targets; runtime/UIM headers only for its fixed workspace reference
 ```
 
