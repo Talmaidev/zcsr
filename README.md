@@ -48,22 +48,18 @@ engine 不知道上层产品存在。组件之间通过 `include/zcsr/` 下的�
 
 ## Build Entry
 
-元仓提供唯一 workspace 级构建管理脚本 `tools/zcsr_build.py`：它从 `components.json` 读取组件与依赖顺序，为每个组件使用独立 out-of-tree 构建目录，并分开报告 configure、build 与 ctest 状态。组件 README 只保留 standalone 接入说明，不复制 workspace 构建命令矩阵。
+元仓提供唯一 workspace 级构建管理脚本 `tools/zcsr_build.sh`（POSIX sh）：它从 `components.json` 读取组件与依赖顺序，为每个组件使用独立 out-of-tree 构建目录，并分开报告 configure、build 与 ctest 状态。组件 README 只保留 standalone 接入说明，不复制 workspace 构建命令矩阵。
 
-```powershell
-python tools/zcsr_build.py
-python tools/zcsr_build.py --only runtime
-python tools/zcsr_build.py --only editor,tools --config Debug
-python tools/zcsr_build.py --build-root D:/zcsr-build --dry-run
+```sh
+sh tools/zcsr_build.sh
+sh tools/zcsr_build.sh --only runtime
+sh tools/zcsr_build.sh --only editor,tools --config Debug
+sh tools/zcsr_build.sh --build-root D:/zcsr-build --dry-run
 ```
 
-On POSIX shells (Linux, macOS, Git Bash, MSYS2, WSL), the same entry has an
-optional thin frontend `tools/zcsr_build.sh`: run
-`sh tools/zcsr_build.sh --only runtime`. The frontend only finds a Python
-interpreter and execs the Python entry; it is not a second build manager. On
-Windows, invoke `python tools/zcsr_build.py` directly from cmd or PowerShell.
+在 Linux、macOS、Git Bash、MSYS2、WSL 等 POSIX shell 环境运行 `sh tools/zcsr_build.sh ...`；Windows 默认 cmd/PowerShell 需通过 Git Bash、MSYS2 或 WSL 运行该脚本。脚本只依赖 POSIX sh、常规 coreutils/awk/sed 与 cmake/ctest，不依赖 Python。
 
-构建根目录默认位于系统临时目录；脚本拒绝把构建根目录放进任何组件 checkout 或 workspace 目录。ctest 原始输出写入对应组件日志，脚本不汇总测试数量或通过率。
+构建根目录默认位于系统临时目录；脚本拒绝把构建根目录放进任何组件 checkout 或 workspace 目录。脚本只报告各步骤状态；ctest 原始输出写入对应组件日志，不在元仓汇总测试结果。
 
 ## Build Order
 
@@ -94,8 +90,8 @@ Windows, invoke `python tools/zcsr_build.py` directly from cmd or PowerShell.
 - 平台验证矩阵：Windows 10+、macOS 15+、Android 13+（API 33+）、Linux 2026 / SteamOS 当前 PC 基线各系统的 backend、依赖、验证证据与未验证项，统一记录在引擎仓单一矩阵 `zero-coupling-signal-router/docs/PLATFORM_VERIFICATION.md`；本仓不复制该矩阵，不把未验证项写成已通过，也不单挑某个系统写例外条款。
 - CI 自动化验证：以各仓 `.github/workflows` 为准；各仓 CI 作业与 engine workflow 的 runner 配置见各自仓与上述矩阵。
 
-- 文档 lint：`python tools/check_docs_no_tallies.py --root . --root ../zero-coupling-signal-router --root ../UIM --root ../zcsr_runtime --root ../zcsr_editor --root ../zcsr_tools --root ../Talmaidev --root ../Talmaidev.github.io --root ../zcsr-release`；命中散文中的自计量数字即失败。
-- 组件索引一致性：`python tools/check_components_consistency.py`；README 与 `components.json` 描述的组件集必须一致。
+- 文档规则：README/docs/站点散文不得出现自计量数字（tally）；本地可用 shell grep 按 `docs/WRITING.md` 规则自查。
+- 组件索引一致性：README 与 `components.json` 描述的组件集必须一致；`components.json` 为唯一索引事实源，本地按组件名称与 `local_dir` 人工/静态核对。
 
 ## Repository Boundaries
 

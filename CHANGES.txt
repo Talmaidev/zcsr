@@ -1,12 +1,12 @@
 ZCSR change notes
 
 2026-12-22
+- remove the AI-introduced `tools/zcsr_build.py`, `tools/check_components_consistency.py` and `tools/check_docs_no_tallies.py`; migrate the workspace build entry to the pure POSIX sh `tools/zcsr_build.sh`, and sync README, site and profile references to the sh entry and rule-based consistency checks
 - docs: complete the terminology decisions in `docs/WRITING.md` (path semantics, mask classes, constant albedo vs flat color, composition/compositing split, renderer-agnostic, Light2D identifier rule, no glued compounds) and align site render-pipeline wording and the backend-neutral 3D runtime binding name
 - docs: split the terminology rule into three classes and record the canonical mapping (path/pipeline, mask, bind/binding, projection space, render environment, split tree, full target IDs, English-only status annotations); correct the engine role wording from the mixed `projection environment` to `projection space`
 - docs: keep original English/ID symbols and English canonical terms in prose, use English canonical README headings, and avoid Chinese coined terminology; the terminology rule lives in `docs/WRITING.md`
-- add `tools/zcsr_build.sh`, a thin POSIX sh frontend that locates a Python interpreter and execs `tools/zcsr_build.py`; the Python entry remains the single build manager, and the frontend passes arguments through unchanged
 - point the platform verification wording at the engine repository `docs/PLATFORM_VERIFICATION.md` single matrix; the umbrella README no longer copies per-system verification detail or singles out macOS
-- add `tools/zcsr_build.py` as the workspace-level configure/build/test entry; component order and sibling paths come from `components.json`, out-of-tree builds stay outside checkouts, and per-component ctest output is written to a component log. Extend the tally scan to change notes, profile prose and site HTML while excluding compliance wording and vendored third-party docs
+- record the workspace build contract: component order and sibling paths come from `components.json`, out-of-tree builds stay outside checkouts, and per-component ctest output is written to a component log. Wording rules cover change notes, profile prose and site HTML, excluding compliance wording and vendored third-party docs; local self-check uses shell grep rather than a dedicated lint script
 - Linux 无头环境实测并修复：引擎 public-header 探针与 public_header_guards 的 GCC/CMake 兼容、mesh_presets 链接 libm；runtime 无窗口后端时不注册需要窗口表面的 player autoquit 测试；editor test init 返回类型与测试声明一致
 - align snapshot wording with the release repo: source packages are `git archive` snapshots from pinned `main` commits, without `.git` history; the current `dist/` pin is 2026-12-19 and lags each repo's current `main`, with pin details and rebuild policy in `zcsr-release/README.md`
 - split the runtime link wording: the exported runtime library targets do not depend on UIM; the optional runtime player / settings-page feature links UIM
@@ -18,7 +18,7 @@ ZCSR change notes
 - order change notes newest first
 
 2026-12-21
-- add `tools/check_components_consistency.py`: README and `components.json` must describe the same component set
+- keep README and `components.json` aligned as the same component set; verify component names and `local_dir` by static review
 - align the tools role wording between README and `components.json`; drop the umbrella pass-claim about per-repo CTest results
 
 2026-12-19
