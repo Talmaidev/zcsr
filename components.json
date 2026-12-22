@@ -7,32 +7,62 @@
     {
       "name": "engine",
       "repository": "https://github.com/Talmaidev/zero-coupling-signal-router",
-      "role": "C17 render and scene engine: static libraries behind public contract headers, no window; projection environments and module status live in the engine repo README and docs"
+      "role": "C17 render and scene engine: static libraries behind public contract headers, no window; projection environments and module status live in the engine repo README and docs",
+      "build": {
+        "buildable": true,
+        "local_dir": "zero-coupling-signal-router",
+        "depends_on": []
+      }
     },
     {
       "name": "UIM",
       "repository": "https://github.com/Talmaidev/UIM",
-      "role": "Smallest UI component manager: component registry, component instance, properties, lifecycle; no page/node document in the canonical contract"
+      "role": "Smallest UI component manager: component registry, component instance, properties, lifecycle; no page/node document in the canonical contract",
+      "build": {
+        "buildable": true,
+        "local_dir": "UIM",
+        "depends_on": ["engine"]
+      }
     },
     {
       "name": "runtime",
       "repository": "https://github.com/Talmaidev/zcsr_runtime",
-      "role": "window, main loop and host lifecycle"
+      "role": "window, main loop and host lifecycle",
+      "build": {
+        "buildable": true,
+        "local_dir": "zcsr_runtime",
+        "depends_on": ["engine", "UIM"]
+      }
     },
     {
       "name": "editor",
       "repository": "https://github.com/Talmaidev/zcsr_editor",
-      "role": "Editor workspace module; C17 business code with sole C++17 imgui_c_bridge layer"
+      "role": "Editor workspace module; C17 business code with sole C++17 imgui_c_bridge layer",
+      "build": {
+        "buildable": true,
+        "local_dir": "zcsr_editor",
+        "depends_on": ["engine", "UIM", "runtime"]
+      }
     },
     {
       "name": "tools",
       "repository": "https://github.com/Talmaidev/zcsr_tools",
-      "role": "Independent developer tool layer: debug, benchmark, domain tools and a fixed workspace reference; not a product entry; the tool list lives in the tools repo README"
+      "role": "Independent developer tool layer: debug, benchmark, domain tools and a fixed workspace reference; not a product entry; the tool list lives in the tools repo README",
+      "build": {
+        "buildable": true,
+        "local_dir": "zcsr_tools",
+        "depends_on": ["engine", "UIM", "runtime"]
+      }
     },
     {
       "name": "release",
       "repository": "https://github.com/Talmaidev/zcsr-release",
-      "role": "source snapshots from main, checksums and build verification notes"
+      "role": "source snapshots from main, checksums and build verification notes",
+      "build": {
+        "buildable": false,
+        "local_dir": "zcsr-release",
+        "depends_on": []
+      }
     }
   ]
 }

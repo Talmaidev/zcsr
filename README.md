@@ -46,6 +46,19 @@ zcsr_tools ──consumes──> engine CMake targets; runtime/UIM headers only 
 
 engine 不知道上层产品存在。组件之间通过 `include/zcsr/` 下的契约头连接，不 include 另一个模块的源码。`zcsr_tools` 是独立 developer tool layer，不是 editor 的固定依赖。
 
+## 构建入口
+
+元仓提供唯一 workspace 级构建管理脚本 `tools/zcsr_build.py`：它从 `components.json` 读取组件与依赖顺序，为每个组件使用独立 out-of-tree 构建目录，并分开报告 configure、build 与 ctest 状态。组件 README 只保留 standalone 接入说明，不复制 workspace 构建命令矩阵。
+
+```powershell
+python tools/zcsr_build.py
+python tools/zcsr_build.py --only runtime
+python tools/zcsr_build.py --only editor,tools --config Debug
+python tools/zcsr_build.py --build-root D:/zcsr-build --dry-run
+```
+
+构建根目录默认位于系统临时目录；脚本拒绝把构建根目录放进任何组件 checkout 或 workspace 目录。ctest 原始输出写入对应组件日志，脚本不汇总测试数量或通过率。
+
 ## 构建顺序
 
 按各仓 CMakeLists 记录的实际依赖：
@@ -72,9 +85,9 @@ engine 不知道上层产品存在。组件之间通过 `include/zcsr/` 下的�
 交付能力与 CI 自动化验证是两个口径，不互相替代：
 
 - 交付目标：editor 面向 Windows / Linux / macOS 三桌面；Android 不纳入 1.0 editor 支持；macOS Cocoa backend contract 与 acceptance gates 见 `zcsr_editor/README.md` 的 macOS 段。
-- CI 自动化验证：以各仓 `.github/workflows` 为准。editor、runtime、tools、UIM 的 CI 为 Linux headless（configure + build + CTest），Windows / macOS 桌面验收不在该 CI 内；engine 自身的平台矩阵见引擎仓 workflow。
+- CI 自动化验证：以各仓 `.github/workflows` 为准。editor、runtime、tools、UIM 的 CI 为 Linux headless；engine workflow 配置 Windows、Linux、macOS runner。macOS 源码路径与 CI 配置已存在，但真实 Mac 构建或 GUI 验收以引擎 macOS workflow、真机或引擎仓 `tools/verify_macos_linear.sh` 记录为准；元仓 Windows 侧验证不声明 macOS 已构建或已通过。
 
-- 文档 lint：`python tools/check_docs_no_tallies.py --root . --root ../zero-coupling-signal-router --root ../zcsr_editor --root ../zcsr_runtime --root ../zcsr_tools --root ../UIM`；命中散文中的自计量数字即失败。
+- 文档 lint：`python tools/check_docs_no_tallies.py --root . --root ../zero-coupling-signal-router --root ../UIM --root ../zcsr_runtime --root ../zcsr_editor --root ../zcsr_tools --root ../Talmaidev --root ../Talmaidev.github.io --root ../zcsr-release`；命中散文中的自计量数字即失败。
 - 组件索引一致性：`python tools/check_components_consistency.py`；README 与 `components.json` 描述的组件集必须一致。
 
 ## 仓库边界
