@@ -8,9 +8,9 @@ ZCSR 由 engine（渲染与场景内核）、UIM（UI 组件管理）、runtime�
 |---|---|---|
 | engine | [zero-coupling-signal-router](https://github.com/Talmaidev/zero-coupling-signal-router) | C17 渲染与场景内核，静态库加公共契约头，不创建窗口；projection space、模块划分与实现状态见引擎仓 README 与 docs |
 | UIM | [UIM](https://github.com/Talmaidev/UIM) | 最小 UI 组件管理器：注册表、组件实例、属性与生命周期；契约边界见 UIM 仓 README |
-| runtime | [zcsr_runtime](https://github.com/Talmaidev/zcsr_runtime) | 运行宿主：单一 OS 窗口、surface、输入泵与主循环 |
+| runtime | [zcsr_runtime](https://github.com/Talmaidev/zcsr_runtime) | 运行宿主：单一 OS window、native window surface、输入泵与主循环 |
 | editor | [zcsr_editor](https://github.com/Talmaidev/zcsr_editor) | 由 runtime 宿主承载的编辑器工作区模块；语言边界、platform backend 与 1.0 边界见 editor 仓 README |
-| setting page container | [UIM](https://github.com/Talmaidev/UIM) (legacy target name) | 设置页身份与可见性的独立 owner，归属 UIM 仓；不是路由栈，也不持有菜单或组件类型 |
+| setting page container | [UIM](https://github.com/Talmaidev/UIM) (legacy CMake target name) | 设置页身份与可见性的独立 owner，归属 UIM 仓；不是路由栈，也不持有菜单或组件类型 |
 | tools | [zcsr_tools](https://github.com/Talmaidev/zcsr_tools) | 独立开发工具层：调试、基准、领域工具与固定工作区参考，不是产品入口；工具清单见 tools 仓 README |
 | release | [zcsr-release](https://github.com/Talmaidev/zcsr-release) | 来自 `main` 的源码快照、校验和与构建验证记录 |
 
