@@ -57,6 +57,12 @@ python tools/zcsr_build.py --only editor,tools --config Debug
 python tools/zcsr_build.py --build-root D:/zcsr-build --dry-run
 ```
 
+On POSIX shells (Linux, macOS, Git Bash, MSYS2, WSL), the same entry has an
+optional thin frontend `tools/zcsr_build.sh`: run
+`sh tools/zcsr_build.sh --only runtime`. The frontend only finds a Python
+interpreter and execs the Python entry; it is not a second build manager. On
+Windows, invoke `python tools/zcsr_build.py` directly from cmd or PowerShell.
+
 构建根目录默认位于系统临时目录；脚本拒绝把构建根目录放进任何组件 checkout 或 workspace 目录。ctest 原始输出写入对应组件日志，脚本不汇总测试数量或通过率。
 
 ## 构建顺序
@@ -84,8 +90,9 @@ python tools/zcsr_build.py --build-root D:/zcsr-build --dry-run
 
 交付能力与 CI 自动化验证是两个口径，不互相替代：
 
-- 交付目标：editor 面向 Windows / Linux / macOS 三桌面；Android 不纳入 1.0 editor 支持；macOS Cocoa backend contract 与 acceptance gates 见 `zcsr_editor/README.md` 的 macOS 段。
-- CI 自动化验证：以各仓 `.github/workflows` 为准。editor、runtime、tools、UIM 的 CI 为 Linux headless；engine workflow 配置 Windows、Linux、macOS runner。macOS 源码路径与 CI 配置已存在，但真实 Mac 构建或 GUI 验收以引擎 macOS workflow、真机或引擎仓 `tools/verify_macos_linear.sh` 记录为准；元仓 Windows 侧验证不声明 macOS 已构建或已通过。
+- 交付目标与 1.0 范围：见各仓 README 与 `docs/`；本元仓不代为声明各平台构建或验收结果。
+- 平台验证矩阵：Windows 10+、macOS 15+、Android 13+（API 33+）、Linux 2026 / SteamOS 当前 PC 基线各系统的后端、依赖、验证证据与未验证项，统一记录在引擎仓单一矩阵 `zero-coupling-signal-router/docs/PLATFORM_VERIFICATION.md`；本仓不复制该矩阵，不把未验证项写成已通过，也不单挑某个系统写例外条款。
+- CI 自动化验证：以各仓 `.github/workflows` 为准；各仓 CI 作业与 engine workflow 的 runner 配置见各自仓与上述矩阵。
 
 - 文档 lint：`python tools/check_docs_no_tallies.py --root . --root ../zero-coupling-signal-router --root ../UIM --root ../zcsr_runtime --root ../zcsr_editor --root ../zcsr_tools --root ../Talmaidev --root ../Talmaidev.github.io --root ../zcsr-release`；命中散文中的自计量数字即失败。
 - 组件索引一致性：`python tools/check_components_consistency.py`；README 与 `components.json` 描述的组件集必须一致。
