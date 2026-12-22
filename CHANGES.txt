@@ -1,6 +1,7 @@
 ZCSR change notes
 
 2026-12-22
+- docs: split the terminology rule into three classes and record the canonical mapping (path/pipeline, mask, bind/binding, projection space, render environment, split tree, full target IDs, English-only status annotations); correct the engine role wording from the mixed `projection environment` to `projection space`
 - docs: keep original English/ID symbols and English canonical terms in prose, use English canonical README headings, and avoid Chinese coined terminology; the terminology rule lives in `docs/WRITING.md`
 - add `tools/zcsr_build.sh`, a thin POSIX sh frontend that locates a Python interpreter and execs `tools/zcsr_build.py`; the Python entry remains the single build manager, and the frontend passes arguments through unchanged
 - point the platform verification wording at the engine repository `docs/PLATFORM_VERIFICATION.md` single matrix; the umbrella README no longer copies per-system verification detail or singles out macOS
