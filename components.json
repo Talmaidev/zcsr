@@ -7,7 +7,7 @@
     {
       "name": "engine",
       "repository": "https://github.com/Talmaidev/zero-coupling-signal-router",
-      "role": "C17 render and scene engine: static libraries behind public contract headers, no window; projection environments and module status live in the engine repo README and docs",
+      "role": "C17 render and scene engine: static libraries behind public contract headers, no window; projection spaces and module status live in the engine repo README and docs",
       "build": {
         "buildable": true,
         "local_dir": "zero-coupling-signal-router",
