@@ -39,7 +39,7 @@ Build links (not ownership):
 zcsr_editor ──links──> UIM
 zcsr_editor ──links──> engine
 game module ──links──> engine
-zcsr_runtime ──links──> engine targets（导出的 runtime 库不依赖 UIM）
+zcsr_runtime ──links──> engine CMake targets（导出的 runtime 库不依赖 UIM）
 zcsr_runtime player ──links──> UIM（可选 player / settings page 消费方）
 zcsr_tools ──consumes──> engine CMake targets; runtime/UIM headers only for its fixed workspace reference
 ```

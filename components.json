@@ -27,7 +27,7 @@
     {
       "name": "runtime",
       "repository": "https://github.com/Talmaidev/zcsr_runtime",
-      "role": "window, main loop and host lifecycle",
+      "role": "window, native window surface, main loop and host lifecycle",
       "build": {
         "buildable": true,
         "local_dir": "zcsr_runtime",

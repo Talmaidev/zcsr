@@ -7,9 +7,9 @@ ZCSR change notes
 - docs: keep original English/ID symbols and English canonical terms in prose, use English canonical README headings, and avoid Chinese coined terminology; the terminology rule lives in `docs/WRITING.md`
 - point the platform verification wording at the engine repository `docs/PLATFORM_VERIFICATION.md` single matrix; the umbrella README no longer copies per-system verification detail or singles out macOS
 - record the workspace build contract: component order and sibling paths come from `components.json`, out-of-tree builds stay outside checkouts, and per-component ctest output is written to a component log. Wording rules cover change notes, profile prose and site HTML, excluding compliance wording and vendored third-party docs; local self-check uses shell grep rather than a dedicated lint script
-- Linux 无头环境实测并修复：引擎 public-header 探针与 public_header_guards 的 GCC/CMake 兼容、mesh_presets 链接 libm；runtime 无窗口后端时不注册需要窗口表面的 player autoquit 测试；editor test init 返回类型与测试声明一致
+- Linux 无头环境实测并修复：引擎 public-header 探针与 public_header_guards 的 GCC/CMake 兼容、mesh_presets 链接 libm；runtime 无窗口后端时不注册需要 native window surface 的 player autoquit 测试；editor test init 返回类型与测试声明一致
 - align snapshot wording with the release repo: source packages are `git archive` snapshots from pinned `main` commits, without `.git` history; the current `dist/` pin is 2026-12-19 and lags each repo's current `main`, with pin details and rebuild policy in `zcsr-release/README.md`
-- split the runtime link wording: the exported runtime library targets do not depend on UIM; the optional runtime player / settings-page feature links UIM
+- split the runtime link wording: the exported runtime library CMake targets do not depend on UIM; the optional runtime player / settings-page feature links UIM
 - restate the build order from the recorded CMake dependencies: engine -> UIM -> runtime; editor links UIM and engine through the runtime host; tools is an independent developer layer outside the editor dependency chain
 - split editor desktop delivery targets from the CI automation baseline: editor/runtime/tools/UIM CI is Linux headless; other desktop acceptance stays per-repo
 - state the CMake baseline from the actual CMakeLists: standalone repos 3.16, engine and engine-consuming consumers 3.21+
