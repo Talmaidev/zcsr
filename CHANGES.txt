@@ -1,7 +1,7 @@
 ZCSR change notes
 
 2026-12-22
-- Linux 无头环境（云主机 GCC/Ninja）实测并修复：引擎 public-header 探针与 public_header_guards 的 GCC/CMake 兼容、mesh_presets 链接 libm；runtime 无窗口后端时不注册需要窗口表面的 player autoquit 测试；editor test init 返回类型与测试声明一致
+- Linux 无头环境实测并修复：引擎 public-header 探针与 public_header_guards 的 GCC/CMake 兼容、mesh_presets 链接 libm；runtime 无窗口后端时不注册需要窗口表面的 player autoquit 测试；editor test init 返回类型与测试声明一致
 - align snapshot wording with the release repo: source packages are `git archive` snapshots from pinned `main` commits, without `.git` history; the current `dist/` pin is 2026-12-19 and lags each repo's current `main`, with pin details and rebuild policy in `zcsr-release/README.md`
 - split the runtime link wording: the exported runtime library targets do not depend on UIM; the optional runtime player / settings-page feature links UIM
 - restate the build order from the recorded CMake dependencies: engine -> UIM -> runtime; editor links UIM and engine through the runtime host; tools is an independent developer layer outside the editor dependency chain
