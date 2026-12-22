@@ -66,6 +66,19 @@ trim() {
 	printf '%s' "$1" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//'
 }
 
+to_posix_path() {
+	p=$(printf '%s' "$1" | sed 's|\\|/|g')
+	case "$p" in
+		[A-Za-z]:/*)
+			drive=${p%%:*}
+			rest=${p#*:}
+			drive=$(printf '%s' "$drive" | tr 'A-Z' 'a-z')
+			p="/$drive$rest"
+			;;
+	esac
+	printf '%s' "$p"
+}
+
 while [ $# -gt 0 ]; do
 	case "$1" in
 		-h|--help)
@@ -149,7 +162,7 @@ fi
 if [ -z "$WORKSPACE" ]; then
 	WORKSPACE=$(CDPATH= cd -- "$META_ROOT/.." && pwd)
 fi
-WORKSPACE=$(printf '%s' "$WORKSPACE" | sed 's|\\|/|g; s|^\([A-Za-z]\):/\?|/\L\1/|')
+WORKSPACE=$(to_posix_path "$WORKSPACE")
 if [ -z "$BUILD_ROOT" ]; then
 	if [ -n "${TEMP:-}" ]; then
 		BUILD_ROOT="$TEMP/zcsr-build"
@@ -159,7 +172,7 @@ if [ -z "$BUILD_ROOT" ]; then
 		BUILD_ROOT=/tmp/zcsr-build
 	fi
 fi
-BUILD_ROOT=$(printf '%s' "$BUILD_ROOT" | sed 's|\\|/|g; s|^\([A-Za-z]\):/\?|/\L\1/|')
+BUILD_ROOT=$(to_posix_path "$BUILD_ROOT")
 
 COMP_TMP=""
 cleanup() {
@@ -296,7 +309,7 @@ for n in $required; do
 done
 
 normpath() {
-	p=$(printf '%s' "$1" | sed 's|\\|/|g; s|^\([A-Za-z]\):/\?|/\L\1/|')
+	p=$(to_posix_path "$1")
 	case "$p" in
 		/*) ;;
 		*) p="$WORKSPACE/$p" ;;
