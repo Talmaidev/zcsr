@@ -146,6 +146,8 @@ def select_generator(requested: Optional[str]) -> Tuple[str, List[str]]:
         return "Ninja", []
     if sys.platform == "win32":
         return "Visual Studio 18 2026", ["-A", "x64"]
+    if sys.platform == "darwin" and shutil.which("xcodebuild"):
+        return "Xcode", []
     return "Unix Makefiles", []
 
 
